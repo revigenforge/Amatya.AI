@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04070c">
+<title>AMATYA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mini-sun" viewBox="0 0 40 40"><use href="#sun"/></svg>
+    <div><b>AMATYA</b><small>PERSONAL OS · v0.1</small></div>
+  </div>
+  <div class="clock"><span id="clock">--:--:--</span><small id="date">—</small></div>
+</header>
+
+<main>
+  <!-- CORE -->
+  <section id="v-core" class="view active">
+    <div class="reactor-wrap" id="reactorWrap">
+      <svg class="reactor" id="reactor" viewBox="0 0 200 200" aria-label="AMATYA core">
+        <circle cx="100" cy="100" r="96" class="ring r0"/>
+        <g class="spin s1"><circle cx="100" cy="100" r="86" class="ring dash1"/></g>
+        <g class="spin s2"><circle cx="100" cy="100" r="74" class="ring dash2"/></g>
+        <g class="spin s3"><circle cx="100" cy="100" r="62" class="ring dash3"/></g>
+        <g class="sunrays"><use href="#sun" x="50" y="50" width="100" height="100"/></g>
+        <circle cx="100" cy="100" r="16" class="core-dot"/>
+      </svg>
+      <div class="status" id="status">LINK OFFLINE · ADD KEY IN SYS</div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="composer">
+      <button type="button" class="icon-btn" id="micBtn" aria-label="Voice input">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+      <textarea id="input" rows="1" placeholder="Command, Sir…"></textarea>
+      <button type="submit" class="icon-btn send" aria-label="Send">
+        <svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5v6.6L15 12 3 13.9v6.6Z"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- DASH -->
+  <section id="v-dash" class="view">
+    <div class="panel"><h2>TREASURY</h2><div id="treasury"></div></div>
+    <div class="panel"><h2>TODAY · TASKS</h2>
+      <form class="mini-form" id="taskForm"><input id="taskInput" placeholder="Add task"><button>+</button></form>
+      <ul class="list" id="tasks"></ul></div>
+    <div class="panel"><h2>CAMPAIGNS</h2><div id="projects"></div></div>
+    <div class="panel"><h2>OBJECTIVES</h2><ul class="list" id="goals"></ul></div>
+  </section>
+
+  <!-- LOG -->
+  <section id="v-log" class="view">
+    <div class="panel"><h2>DECISION LOG</h2><div id="decisions"></div></div>
+    <div class="panel"><h2>LESSONS LEARNED</h2><ul class="list" id="lessons"></ul></div>
+    <div class="panel"><h2>PROFILE</h2><dl id="profile"></dl></div>
+  </section>
+
+  <!-- SYS -->
+  <section id="v-sys" class="view">
+    <div class="panel"><h2>NEURAL LINK</h2>
+      <label>Gemini API key <small>(free from aistudio.google.com · stored only on this phone)</small>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Paste key"></label>
+      <label>Model
+        <div class="row"><select id="model"></select><button class="btn" id="loadModels" type="button">SCAN</button></div></label>
+      <button class="btn primary" id="saveKey" type="button">SAVE & TEST LINK</button>
+      <p class="note" id="linkNote"></p>
+    </div>
+    <div class="panel"><h2>VOICE</h2>
+      <label class="toggle"><input type="checkbox" id="ttsToggle"> Speak replies aloud</label></div>
+    <div class="panel"><h2>MEMORY VAULT</h2>
+      <p class="note">Your memory lives only on this phone. Export a backup every week.</p>
+      <div class="row wrap">
+        <button class="btn" id="exportBtn" type="button">EXPORT BACKUP</button>
+        <label class="btn" for="importFile">IMPORT BACKUP</label>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button class="btn" id="clearChat" type="button">CLEAR CHAT</button>
+      </div>
+      <p class="note warn">Privacy: on Google's free tier, prompts may be used to improve Google's products. Never type passwords, OTPs, Aadhaar or bank numbers.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-v="core" class="active">CORE</button>
+  <button data-v="dash">DASH</button>
+  <button data-v="log">LOG</button>
+  <button data-v="sys">SYS</button>
+</nav>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="sunGrad"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#ff9933"/><stop offset="1" stop-color="#b8621b"/></radialGradient>
+    <symbol id="sun" viewBox="0 0 40 40">
+      <g fill="url(#sunGrad)">
+        <path d="M20 1 22 13 18 13Z M20 39 18 27 22 27Z M1 20 13 18 13 22Z M39 20 27 22 27 18Z"/>
+        <path d="M6.6 6.6 15 15.5 15.5 15Z M33.4 33.4 25 24.5 24.5 25Z M33.4 6.6 24.5 15 25 15.5Z M6.6 33.4 15.5 25 15 24.5Z" stroke="#ff9933" stroke-width="1.6"/>
+      </g>
+      <circle cx="20" cy="20" r="8" fill="none" stroke="#ffb347" stroke-width="1.4"/>
+      <circle cx="20" cy="20" r="5" fill="url(#sunGrad)"/>
+    </symbol>
+  </defs>
+</svg>
+<script src="app.js"></script>
+</body>
+</html>
